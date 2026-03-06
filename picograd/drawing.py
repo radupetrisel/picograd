@@ -8,11 +8,13 @@ def trace(root):
         if v not in nodes:
             nodes.add(v)
             if v._prev is not None:
-                edges.add((v._prev[0], v))
-                build(v._prev[0])
+                if v._prev[0] is not None:
+                    edges.add((v._prev[0], v))
+                    build(v._prev[0])
 
-                edges.add((v._prev[1], v))
-                build(v._prev[1])
+                if v._prev[1] is not None:
+                    edges.add((v._prev[1], v))
+                    build(v._prev[1])
 
     build(root)
     return nodes, edges
